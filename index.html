@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiñay Waina - Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/pedido.js" defer></script>
+<script src="js/carrito.js" defer></script>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="nav-in">
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 4 4 9 4 15c0 3 2 5 5 5 6 0 11-6 11-16z"/><path d="M4 20c3-6 7-9 12-11"/></svg>
+      <span id="marca"></span>
+    </a>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#pie">Contacto</a>
+    </div>
+    <a class="btn nav-cta" id="nav-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="cart-btn" id="car-btn" type="button" aria-haspopup="dialog" aria-label="Ver pedido: vacío">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+      <span class="cart-count" id="car-contador" hidden>0</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow" id="ubicacion"></p>
+      <h1 id="nombre"></h1>
+      <p class="hero-bajada" id="bajada"></p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#catalogo">Ver catálogo</a>
+        <a class="btn ghost" id="hero-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+      <ul class="hero-facts" id="facts"></ul>
+    </div>
+    <div class="hero-img" id="hero-img">
+      <div class="hero-stage" id="hero-stage"></div>
+      <button class="hero-cap" id="hero-cap" type="button" aria-live="polite"></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h2 id="catalogo">Nuestras plantas</h2>
+  <div class="filters-wrap">
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar por tipo de planta"></div>
+    <div class="filters" id="filtros-lugar" role="group" aria-label="Filtrar por lugar"></div>
+  </div>
+  <p class="consulta-linea">¿Buscás una planta que no está? <button class="link-btn" id="encargar-linea" type="button">Encargala</button> y te la cotizamos.</p>
+  <main class="grid" id="grid"></main>
+  <footer id="pie"></footer>
+  <p class="credito"><a href="privacidad.html">Política de privacidad</a> · Sitio desarrollado por <a href="https://www.linkedin.com/in/estecheguada/" target="_blank" rel="noopener">Guadalupe Esteche</a></p>
+</div>
+
+<dialog id="detalle" aria-labelledby="det-nombre">
+  <form method="dialog"><button class="close" aria-label="Cerrar">&times;</button></form>
+  <div class="det-photo" id="det-foto"></div>
+  <div class="det-body">
+    <span class="badge" id="det-cat"></span>
+    <div>
+      <h3 id="det-nombre"></h3>
+      <p class="alias" id="det-alias"></p>
+      <p class="sci" id="det-sci"></p>
+    </div>
+    <div id="det-care"></div>
+    <p id="det-desc"></p>
+    <div class="sizes-wrap" id="det-sizes-wrap" hidden>
+      <p class="sizes-label" id="det-sizes-label">Tamaño</p>
+      <div class="sizes" id="det-sizes" role="group" aria-labelledby="det-sizes-label"></div>
+      <p class="sizes-error" id="det-sizes-error" role="alert"></p>
+    </div>
+    <button class="share" id="det-share" type="button">Compartir esta planta</button>
+    <div class="det-foot" id="det-foot"></div>
+    <p class="sr-only" id="det-aviso" role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="carrito" class="drawer" aria-labelledby="car-titulo">
+  <div class="drawer-head">
+    <h2 class="drawer-title" id="car-titulo" tabindex="-1">Tu pedido</h2>
+    <button class="close" id="car-cerrar" type="button" aria-label="Cerrar carrito">&times;</button>
+  </div>
+
+  <section class="car-vista" id="car-vista-lista">
+    <p class="car-vacio" id="car-vacio">Todavía no agregaste plantas. Tocá «Agregar» en las que te gusten, o encargá una que no esté en el catálogo.</p>
+    <ul class="car-items" id="car-items"></ul>
+    <div class="car-pie">
+      <div class="encargo">
+        <button class="link-btn" id="car-encargo-abrir" type="button" aria-expanded="false" aria-controls="car-encargo-form">+ Encargar una planta que no está en el catálogo</button>
+        <form class="encargo-form" id="car-encargo-form" novalidate hidden>
+          <label for="car-encargo-nombre">¿Qué planta buscás?</label>
+          <div class="encargo-fila">
+            <input id="car-encargo-nombre" type="text" maxlength="60" autocomplete="off" placeholder="Ej: Monstera, Potus, Lavanda" aria-describedby="car-encargo-error">
+            <button class="btn primary" type="submit">Agregar</button>
+          </div>
+          <p class="error" id="car-encargo-error"></p>
+        </form>
+      </div>
+      <p class="sr-only" id="car-aviso" role="status"></p>
+      <div id="car-resumen">
+        <p class="car-total"><span>Total</span> <strong id="car-total"></strong></p>
+        <p class="car-nota" id="car-nota"></p>
+      </div>
+      <button class="btn primary" id="car-confirmar" type="button" disabled>Confirmar pedido</button>
+      <button class="link-btn" id="car-vaciar" type="button">Vaciar carrito</button>
+    </div>
+  </section>
+
+  <form class="car-vista car-form" id="car-form" novalidate hidden>
+    <button class="link-btn" id="car-volver" type="button">← Volver al carrito</button>
+    <p class="car-intro">Completá tus datos y te abrimos WhatsApp con el pedido armado.</p>
+    <div class="campo">
+      <label for="cli-nombre">Nombre</label>
+      <input id="cli-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="err-nombre">
+      <p class="error" id="err-nombre"></p>
+    </div>
+    <div class="campo">
+      <label for="cli-telefono">Teléfono</label>
+      <input id="cli-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-telefono" placeholder="Ej: 3764 123456">
+      <p class="error" id="err-telefono"></p>
+    </div>
+    <div class="campo">
+      <label for="cli-ciudad">Ciudad</label>
+      <input id="cli-ciudad" name="ciudad" type="text" autocomplete="address-level2" required aria-describedby="err-ciudad">
+      <p class="error" id="err-ciudad"></p>
+    </div>
+    <div class="campo">
+      <label for="cli-provincia">Provincia</label>
+      <input id="cli-provincia" name="provincia" type="text" autocomplete="address-level1" required aria-describedby="err-provincia">
+      <p class="error" id="err-provincia"></p>
+    </div>
+    <p class="aviso-datos">Usamos estos datos solo para armar y coordinar tu pedido. No se guardan en este sitio: viajan en el mensaje que vos enviás por WhatsApp. <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></p>
+    <button class="btn primary" type="submit">Enviar pedido por WhatsApp</button>
+  </form>
+
+  <section class="car-vista car-listo" id="car-listo" hidden>
+    <p class="listo-titulo" id="car-listo-titulo" tabindex="-1">Pedido listo, falta que lo envíes por WhatsApp</p>
+    <div class="aviso-largo" id="car-largo" hidden>
+      <p id="car-largo-msg" role="alert"></p>
+      <button class="btn" id="car-copiar" type="button">Copiar pedido</button>
+      <textarea id="car-texto" readonly rows="8" aria-label="Detalle completo del pedido"></textarea>
+    </div>
+    <p class="car-intro">Si WhatsApp no se abrió solo, tocá este botón:</p>
+    <a class="btn primary" id="car-abrir" target="_blank" rel="noopener">Abrir WhatsApp</a>
+    <button class="link-btn" id="car-volver2" type="button">Volver al carrito</button>
+  </section>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

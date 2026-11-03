@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad - Wiñay Waina</title>
+<meta name="description" content="Cómo usa Wiñay Waina los datos personales de quienes hacen pedidos desde el catálogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/data.js" defer></script>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 4 4 9 4 15c0 3 2 5 5 5 6 0 11-6 11-16z"/><path d="M4 20c3-6 7-9 12-11"/></svg>
+      <span>Wiñay Waina</span>
+    </a>
+    <a class="btn nav-cta" href="index.html">← Volver al catálogo</a>
+  </div>
+</nav>
+
+<main class="legal">
+  <h1>Política de privacidad</h1>
+  <p class="legal-fecha">Última actualización: 29 de octubre de 2026</p>
+
+  <p>En <strong>Wiñay Waina</strong>, vivero de Posadas, Misiones, cuidamos tus datos. Esta página explica qué datos se usan cuando hacés un pedido desde este catálogo, para qué y cuáles son tus derechos, de acuerdo con la Ley N° 25.326 de Protección de los Datos Personales.</p>
+
+  <h2>Resumen</h2>
+  <ul>
+    <li>Solo te pedimos los datos necesarios para armar tu pedido.</li>
+    <li>Este sitio <strong>no guarda tus datos personales</strong> ni los envía a ningún servidor: los usa para escribir el mensaje que vos enviás por WhatsApp.</li>
+    <li>No usamos cookies ni herramientas de seguimiento o publicidad.</li>
+    <li>No vendemos ni compartimos tus datos con terceros.</li>
+  </ul>
+
+  <h2>Quién es responsable de tus datos</h2>
+  <p>El responsable es Wiñay Waina, con domicilio en Posadas, Misiones, Argentina. Podés contactarnos por WhatsApp <a id="legal-wa" target="_blank" rel="noopener">desde este enlace</a>.</p>
+
+  <h2>Qué datos te pedimos y para qué</h2>
+  <p>Al confirmar un pedido te pedimos <strong>nombre, teléfono, ciudad y provincia</strong>. Los usamos únicamente para:</p>
+  <ul>
+    <li>identificarte y responderte por WhatsApp;</li>
+    <li>cotizar, coordinar el pago y la entrega o el envío de tu pedido.</li>
+  </ul>
+  <p>Completarlos es voluntario, pero sin ellos no podemos procesar el pedido.</p>
+
+  <h2>Cómo viajan tus datos</h2>
+  <p>Cuando tocás «Enviar pedido por WhatsApp», el sitio arma un mensaje con tu pedido y tus datos y abre WhatsApp. <strong>Nada se envía hasta que vos mismo mandás ese mensaje.</strong> A partir de ahí, la conversación queda en WhatsApp, un servicio de Meta que tiene su propia política de privacidad.</p>
+  <p>Conservamos esa conversación solo mientras sea necesaria para gestionar tu pedido y la atención posterior.</p>
+
+  <h2>Cookies y almacenamiento en tu navegador</h2>
+  <p>Este sitio <strong>no usa cookies</strong>. Para que no pierdas tu carrito si recargás la página, guardamos en tu propio navegador (almacenamiento local) <strong>solo las plantas, tamaños y cantidades</strong> que elegiste. Ese dato no incluye información personal, no sale de tu dispositivo y podés borrarlo cuando quieras con el botón «Vaciar carrito» o borrando los datos de navegación.</p>
+
+  <h2>Servicios de terceros</h2>
+  <ul>
+    <li><strong>WhatsApp (Meta):</strong> es el canal por el que enviás tu pedido.</li>
+    <li><strong>Google Fonts:</strong> las tipografías del sitio se cargan desde servidores de Google, que reciben datos técnicos de la conexión (como tu dirección IP) para entregarlas.</li>
+    <li><strong>Proveedor de alojamiento:</strong> el servicio donde está publicado el sitio puede registrar datos técnicos de las visitas, como cualquier sitio web.</li>
+  </ul>
+
+  <h2>Tus derechos</h2>
+  <p>Podés pedirnos en cualquier momento <strong>acceder</strong> a los datos tuyos que tengamos, <strong>corregirlos</strong> o <strong>eliminarlos</strong>, escribiéndonos por WhatsApp. El acceso es gratuito en intervalos no inferiores a seis meses, salvo que acredites un interés legítimo, conforme al artículo 14, inciso 3 de la Ley N° 25.326.</p>
+  <p class="legal-aaip">La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+  <h2>Cambios en esta política</h2>
+  <p>Si cambiamos la forma en que usamos tus datos, vamos a actualizar esta página y la fecha de arriba.</p>
+
+  <p><a class="btn primary" href="index.html">Volver al catálogo</a></p>
+</main>
+
+<script>
+  // El número de WhatsApp se toma del mismo lugar que el catálogo (js/data.js)
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = document.getElementById("legal-wa");
+    if (typeof WHATSAPP_NUMERO !== "undefined" && WHATSAPP_NUMERO) a.href = "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMERO;
+    else a.replaceWith(document.createTextNode("desde el catálogo"));
+  });
+</script>
+</body>
+</html>
