@@ -1,5 +1,4 @@
 const $ = id => document.getElementById(id);
-document.title = CONFIG.nombre + " - Catálogo";
 $("nombre").textContent = CONFIG.nombre;
 $("marca").textContent = CONFIG.nombre;
 $("bajada").textContent = CONFIG.bajada;
