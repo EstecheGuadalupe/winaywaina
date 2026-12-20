@@ -1,7 +1,7 @@
 /* ============ EDITÁ SOLO ESTE ARCHIVO ============ */
 
 // WhatsApp del encargado: recibe los pedidos y las consultas. Código de país, sin "+" ni espacios.
-const WHATSAPP_NUMERO = "5493764889461";
+const WHATSAPP_NUMERO = "5493764826130";
 
 const CONFIG = {
   nombre: "Wiñay Waina",
